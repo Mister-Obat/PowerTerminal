@@ -1,40 +1,17 @@
-# PowerTerminal Manifest
+# PowerTerminal · mémoire du projet
 
-## Vision
-PowerTerminal est une application desktop orientée exécution rapide de commandes par projet, avec une UX terminal riche et un monitoring visuel simple des processus en cours.
+PowerTerminal est une application desktop pour les personnes qui pilotent plusieurs projets locaux : commandes réutilisables, terminaux et observation des ports. L'intention est une exécution rapide et lisible, avec un indicateur vert fidèle aux processus réellement actifs. Sources : [README](../README.md), [capacités](features.md), code contrôlé le 14 décembre 2026.
 
-## Scope Actuel
+**À préserver** : séparation main/renderer, nettoyage des PTY, fluidité des sorties, absence de scan automatique et de restauration des sessions. Les commandes et `Kill` ont des effets réels sur la machine. Lire les [règles locales](regles-locales.md) avant une intervention ; une demande d'information reste en lecture seule.
 
-### 1. Gestion de projets manuelle
-- Les projets sont ajoutés via sélecteur de dossier natif.
-- La liste est reconstruite depuis `projectMetadata` dans `config.json`.
-- Pas de scanner automatique récursif dans l'état actuel.
+[Instructions selon la demande](instructions/index.md)
 
-### 2. Commandes personnalisées par projet
-- Chaque projet possède des commandes custom (`emoji`, `label`, `command`).
-- Les commandes sont éditables et réordonnables par drag & drop.
-- Au lancement d'une commande, un terminal du projet est réutilisé ou créé automatiquement.
+- Comprendre ce que je permets, mes limites, ou dialoguer en « je » → [capacités](features.md) et [sens, preuves et vérification](verification.md).
+- Ajouter un projet, lancer/copier une commande, organiser les favoris ou gérer les ports → [parcours utilisateur](user-flows.md).
+- Comprendre ou modifier l'architecture, la configuration ou le packaging → [stack](tech-stack.md) puis [points d'entrée et contrôles](verification.md).
+- Retoucher une carte, une modale ou le tableau des ports → [design](design.md) ; les animations décrites sont des intentions à contrôler visuellement.
+- Diagnostiquer un incident → [contrôles et limites](verification.md), puis [suivi des tickets](debug/README.md).
 
-### 3. Multi-terminal avec indicateurs d'activité
-- Plusieurs terminaux par projet (tabs compactes).
-- Statut `running` basé sur la détection de processus enfants du PTY.
-- Indicateur vert affiché uniquement quand un terminal est réellement en cours d'exécution.
+Statuts : les fiches historiques décrivent le contrat fonctionnel attendu ; la fiche de vérification distingue les observations statiques des validations runtime encore nécessaires. Pas de nouvelle capacité décidée par cet audit.
 
-### 4. Persistance légère locale
-- `config.json` stocke `rootPath` et `projectMetadata`.
-- Pas de restauration de session terminal (tabs/logs) au redémarrage pour l'instant.
-
-## Invariants & Contraintes
-- **Correctness first** : les indicateurs d'activité doivent refléter l'état runtime réel (`running`), pas l'ouverture simple d'un tab.
-- **Fiabilité terminal** : création/destruction PTY propre, cleanup complet à la fermeture.
-- **Réactivité UI** : rendu fluide avec sorties terminal continues.
-- **Lisibilité** : architecture renderer/main explicite, sans abstraction inutile.
-
-## Structure /ai-manifest/
-- `index.md` : Vision et invariants globaux.
-- `tech-stack.md` : Stack réelle et choix techniques.
-- `features.md` : Fonctionnalités implémentées et limites actuelles.
-- `design.md` : Guide visuel et composants UI.
-- `user-flows.md` : Parcours utilisateur actuels.
-- `debug/README.md` : Tickets de debug actifs et règles de suivi.
-
+- Restaurer les sources et identifier les données privées exclues → [restauration](../RESTORATION.md).

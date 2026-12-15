@@ -53,10 +53,12 @@ PowerTerminal sert à piloter rapidement tes projets en local: lancer des comman
 - `xterm.js` + `xterm-addon-fit`
 - `node-pty`
 
+Voir [la procédure de restauration et les limites](RESTORATION.md) pour une machine vierge et les données locales à sauvegarder séparément.
+
 ## Démarrage
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

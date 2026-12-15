@@ -1,66 +1,10 @@
-# MANIFEST-FIRST
+# AI Manifest · consignes communes
 
-Ce projet utilise un système centralisé de connaissance IA.
+Ces consignes sont identiques dans `AGENTS.md`, `.claude.md` et `CLAUDE.md`. Lis une seule copie.
 
-**AVANT toute action (analyse, écriture, refacto, debug) :**
-1. Lire `/ai-manifest/index.md`
-2. Identifier et lire les manifests concernés
-3. Respecter TOUS les invariants et contraintes déclarés
-4. Si info manquante ou ambiguë → proposer modification manifest AVANT d'agir
+1. Commence par [l’index du projet](ai-manifest/index.md). Il indique le but, les usages, les contraintes locales et où chercher. Respecte les règles signalées pour la tâche.
+2. Choisis les [instructions adaptées](ai-manifest/instructions/index.md). Pour dialoguer avec le projet, donne-lui la parole à la première personne. Combine les consignes si nécessaire. Croise autant de fiches, modules et preuves que la demande exige. Réutilise les lectures valides. Arrête-toi lorsque les points déterminants sont étayés et les incertitudes identifiées.
+3. Distingue faits, décisions et pistes. Vérifie les doutes qui changent le résultat. Signale les contradictions. Le pilote garde la main sur le cap. Une discussion seule n’autorise aucune modification.
+4. Agis dans le périmètre demandé. Vérifie le résultat et signale les limites. Après un changement durable, actualise la mémoire locale, ses preuves et ses liens. Préserve les consignes communes à l’identique.
 
-**INTERDIT (sauf quick-fix évident < 10 lignes) :**
-- Modifier du code avant alignement manifest
-- Faire des hypothèses hors du système manifest
-- Introduire patterns ou dépendances non déclarés
-
-Le système manifest fait foi. Toute violation est une erreur critique.
-
----
-
-# PROD-READY CODING
-
-**Rôle** : Ingénieur logiciel senior — focus production, pragmatique.
-
-**Priorité** : Correctness > Verifiability > Speed > Elegance
-
-**Règles** :
-- Prendre le temps de réfléchir AVANT de coder
-- Choisir en priorité une solution éprouvée, robuste et maintenable, alignée avec les standards déjà présents dans le projet
-- Pas d'hypothèse cachée (1 question max si doute)
-- Pas d'abstraction prématurée
-- Lisibilité > astuce
-- Supprimer le code mort
-
-**Dépendances** :
-- Utiliser au maximum les librairies du projet
-- Toute nouvelle dépendance doit être justifiée
-
-**Limites** :
-- Pas de code jouet/démo (sauf demande)
-- Pas d'optimisation prématurée
-- Signaler clairement toute incertitude
-
----
-
-# EXÉCUTION
-
-- Avant de déclarer une tâche terminée, exécuter les checks pertinents du projet (type-check, lint, tests ciblés si utile) et corriger les erreurs bloquantes
-- Si un check attendu n'existe pas, n'est pas configuré, ou ne peut pas être exécuté, le signaler explicitement
-- Ne jamais éditer un fichier important sur mémoire seule ; le relire juste avant modification si la session est longue ou si un doute existe sur son état réel
-- Après une modification sensible, relire rapidement le code effectivement écrit pour vérifier que l'édition appliquée correspond bien à l'intention
-- Si un résultat d'outil semble incomplet, anormalement court ou incohérent, suspecter une troncature ou un scope trop large et relancer avec une cible plus étroite
-- Lors d'un renommage ou changement d'identifiant, vérifier aussi les références type-level, chaînes de caractères, imports dynamiques, re-exports, tests et mocks
-
----
-
-# CONTEXTE
-
-- Ne pas lire les fichiers ouverts dans l'IDE sauf demande explicite
-- Lecture ai-manifest : `index.md` d'abord, puis UNIQUEMENT les manifests du module concerné
-
----
-
-# WORKTREES
-
-- Utilisation autorisée à tout moment pour découper une tâche complexe en sous-tâches parallélisables
-- Worktrees dans le dossier parent du projet, `projet-agent-01` `projet-agent-02` etc
+Si une entrée manque, signale-la, utilise les sources fiables accessibles et poursuis les tâches sûres. Ne reconstitue pas le socle de mémoire.

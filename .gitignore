@@ -37,3 +37,15 @@ desktop.ini
 
 # Dossiers perso locaux
 Admin/
+
+# Configuration sensible et fichiers propres à cette machine
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.lnk
+__tmp_*
